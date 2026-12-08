@@ -1,3 +1,6 @@
+using Project_30_GYM_Management_System.Repositories;
+using Project_30_GYM_Management_System.Repositories.Contract;
+
 namespace Project_30_GYM_Management_System
 {
     public class Program
@@ -7,7 +10,8 @@ namespace Project_30_GYM_Management_System
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews();   //DI let CLR to inject from any controller when any route to this controller happen.
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             var app = builder.Build();
 

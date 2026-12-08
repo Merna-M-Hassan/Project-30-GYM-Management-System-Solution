@@ -2,17 +2,43 @@
 using Microsoft.EntityFrameworkCore;
 using Project_30_GYM_Management_System.Contexts;
 using Project_30_GYM_Management_System.Entities;
+using Project_30_GYM_Management_System.Repositories;
+using Project_30_GYM_Management_System.Repositories.Contract;
 
 namespace Project_30_GYM_Management_System.Controllers
 {
     public class PlanController : Controller
     {
 
-        private GymDbContext dbContext = new GymDbContext();
 
-        public async Task<IActionResult> Index()
+        #region old ways to connect with database
+        //private GymDbContext dbContext = new GymDbContext();    //Will use the PlanRepository instead.
+
+        //Object from PlanRepository 
+        //private PlanRepository planRepository = new PlanRepository();
+
+        //private IPlanRepository planRepository = new PlanRepository();    //manually created
+        #endregion
+
+        #region Dependency Injection
+        private readonly IPlanRepository _planRepository;
+
+        //Constructor: to ask for object who gets the data (framework automatically injects)  --> Dependency Injection
+        //Need the Controller to tell the framework, that need to depend on existance of object from class which implements interface "IPlanRepository".
+        //Also ask for automatically injection from framework
+        public PlanController(IPlanRepository planRepository)   //Object will be injected inside "planRepository" parameter
         {
-            var plans = await dbContext.Plans.ToListAsync();
+            // Save the injected repository into our private variable so we can use it later.
+            _planRepository = planRepository;
+        }
+
+        #endregion
+
+
+        //The higher level deals with user, must see the CancellationToken.
+        public async Task<IActionResult> Index(CancellationToken ct)
+        {
+            var plans = await _planRepository.GetAllAsync(ct);
             return View(plans);
         }
 
