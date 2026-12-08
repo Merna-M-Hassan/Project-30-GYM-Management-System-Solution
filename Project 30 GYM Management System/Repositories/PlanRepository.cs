@@ -17,13 +17,14 @@ namespace Project_30_GYM_Management_System.Repositories
         private readonly GymDbContext _dbContext;
         public PlanRepository(GymDbContext dbContext)
         {
-           _dbContext = dbContext;
+           _dbContext = dbContext;    // It holds the DB connection
         }
 
 
         //Once user cancel loading for data, the retrieval process must be stopped from the server. -->caleed "CancellationToken"
         public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct=default)
         {
+            // The actual SQL happens here
             var plans = await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
 
             return plans;
