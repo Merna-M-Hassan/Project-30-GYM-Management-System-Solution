@@ -36,7 +36,7 @@ namespace Project_30_GYM_Management_System.Controllers
 
         #endregion
 
-
+         
         //The higher level deals with user, must see the CancellationToken.
         public async Task<IActionResult> Index(CancellationToken ct)
         {
@@ -64,13 +64,25 @@ namespace Project_30_GYM_Management_System.Controllers
             //1.1 & 1.2 Validations
           if(plan is null || !plan.IsActive) 
           {
-                //Pin to the same index, not open any edit form
+
+                TempData["ErrorMessage"] = "This plan cannot be updated because either not active or not found.";
+                //Pin in the same index, not open any edit form
                 return RedirectToAction(nameof(Index));    //status code: 302
           }
 
             //1.3 Validation
-            //Retrieve memberships from Membership table, which have the same PlanId, and check on their EndDate if > Date.Now, then it is an anctive membership.
+            //Retrieve memberships from Membership table, which have the same PlanId, and check on their EndDate if > Date.Now, also check for thier active membership.
             var hasActiveMemberships = await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
+
+            //Pin in the same index, not open any edit form
+            if (hasActiveMemberships)
+            {
+                TempData["ErrorMessage"] = "This plan cannot be edited because it has active membership";
+                return RedirectToAction(nameof(Index));
+            }
+
+
+            return View(plan);
 
         }
 

@@ -4,10 +4,10 @@ using System.Reflection;
 
 namespace Project_30_GYM_Management_System.Contexts
 {
-    public class GymDbContext: DbContext
+    public class GymDbContext : DbContext
     {
 
-        public GymDbContext(DbContext optins) : base(options)
+        public GymDbContext(DbContextOptions options) : base(options)
         {
             
         }

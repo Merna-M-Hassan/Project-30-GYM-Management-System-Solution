@@ -15,7 +15,8 @@ namespace Project_30_GYM_Management_System.Repositories
         //private GymDbContext dbContext = new GymDbContext();
 
         private readonly GymDbContext _dbContext;
-        public PlanRepository(GymDbContext dbContext)
+        //Inject object in run-time from GymDbContext 
+        public PlanRepository(GymDbContext dbContext)   //automatically injected.   
         {
            _dbContext = dbContext;    // It holds the DB connection
         }

@@ -15,7 +15,7 @@ namespace Project_30_GYM_Management_System
             // 1. Register the DbContext (reads connection string from appsettings.json)
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection");
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
 
@@ -23,6 +23,8 @@ namespace Project_30_GYM_Management_System
             //The DI Container,  I have a rule that says whenever someone asks for IPlanRepository, I must give them PlanRepository.
             // "When someone asks for the Interface, give them the Class."
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 
 
             // 3. Register Controllers

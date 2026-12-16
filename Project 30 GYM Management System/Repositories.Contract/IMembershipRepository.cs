@@ -5,6 +5,6 @@ namespace Project_30_GYM_Management_System.Repositories.Contract
 {
     public interface IMembershipRepository
     {
-        Task<bool> AnyAsync(Expression<Membership, bool>> predicate, CancellationToken ct)
+        Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct);
     }
 }

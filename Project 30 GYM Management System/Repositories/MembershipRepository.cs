@@ -15,7 +15,7 @@ namespace Project_30_GYM_Management_System.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task<bool> AnyAsync(Expression<Membership, bool> predicate, CancellationToken ct)
+        public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct)
         {
             return await _dbContext.Memberships.AnyAsync(predicate, ct);
         }
